@@ -108,14 +108,23 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media(max-width:700px){.mos{grid-template-columns:1fr 1fr}.mos .big{grid-column:span 2;grid-row:auto}}
 @media(max-width:700px){.tri :first-child.pic{grid-column:span 2}}
 </style>
-<section class="mos" aria-label="Birds, a baboon and zebras">
-<button class="pic big" data-n="3099"><img loading="lazy" src="ph-3099.jpg" width="1211" height="806" alt="A superb starling, blue and orange with a white eye, on dry straw"><span>superb starling</span></button>
-<button class="pic" data-n="3010"><img loading="lazy" src="ph-3010.jpg" width="1211" height="806" alt="An African fish eagle on a curved dead branch"><span>african fish eagle</span></button>
-<button class="pic" data-n="2916"><img loading="lazy" src="ph-2916.jpg" width="1211" height="806" alt="A kori bustard beside a green bush in golden grass"><span>kori bustard</span></button>
-<button class="pic" data-n="2964"><img loading="lazy" src="ph-2964.jpg" width="1211" height="806" alt="A male ostrich walking with its pink legs crossed"><span>masai ostrich</span></button>
-<button class="pic big" data-n="3123"><img loading="lazy" src="ph-3123.jpg" width="1211" height="806" alt="A zebra walking in front of another grazing zebra"><span>plains zebra</span></button>
-<button class="pic" data-n="3062"><img loading="lazy" src="ph-3062.jpg" width="1211" height="806" alt="A baboon sitting in dry grass looking at the camera"><span>yellow baboon</span></button>
-</section>
+<style>
+#stack{background:var(--ink);color:var(--off);padding:clamp(56px,9vw,120px) 0 clamp(40px,6vw,80px)}
+#stack .in{display:grid;gap:18px;margin-bottom:clamp(28px,5vw,60px)}
+#stack h2{color:var(--lime)}#stack .in p{max-width:34em;color:#c9c7bf}
+@media(min-width:760px){#stack .in{grid-template-columns:7fr 5fr;gap:48px;align-items:end}}
+#stack ol{list-style:none;margin:0 auto;padding:0;width:min(1100px,100% - 32px)}
+#stack li{position:sticky;top:calc(9svh + var(--i)*14px);margin-bottom:22svh}
+#stack li:last-child{margin-bottom:6svh}
+.card{display:block;width:100%;max-width:calc((82svh - var(--i)*14px)*1.5);margin:0 auto;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 -10px 40px #000c,0 0 0 1px #ffffff14;cursor:zoom-in}
+.card img{aspect-ratio:3/2;object-fit:cover;transition:scale .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover img,.card:focus-visible img{scale:1.03}
+.card span{position:absolute;left:14px;bottom:14px;display:flex;align-items:baseline;gap:10px;background:var(--off);color:var(--ink);border-radius:99px;padding:8px 16px 10px}
+.card b{font-size:clamp(16px,1.6vw,20px)}.card small{font:600 12px/1 "JetBrains Mono",monospace;color:#6d6b64}
+#stack .count{position:absolute;right:14px;top:14px;background:#121212cc;color:var(--lime);font:600 13px/1 "JetBrains Mono",monospace;padding:7px 10px;border-radius:8px}
+</style>
+<section id="stack" aria-label="Birds, a baboon and zebras"><div class="in"><h2>who else was out there.</h2><p>six more from the same drive, one at a time. keep scrolling and the next one slides in. tap any photo to see it full size.</p></div>
+<ol><li><button class="card" data-n="3099"><img loading="lazy" src="ph-3099.jpg" width="1211" height="806" alt="A superb starling, blue and orange with a white eye, on dry straw"><span><b>superb starling</b><small>dsc_3099</small></span></button></li><li><button class="card" data-n="3010"><img loading="lazy" src="ph-3010.jpg" width="1211" height="806" alt="An African fish eagle on a curved dead branch"><span><b>african fish eagle</b><small>dsc_3010</small></span></button></li><li><button class="card" data-n="2916"><img loading="lazy" src="ph-2916.jpg" width="1211" height="806" alt="A kori bustard beside a green bush in golden grass"><span><b>kori bustard</b><small>dsc_2916</small></span></button></li><li><button class="card" data-n="2964"><img loading="lazy" src="ph-2964.jpg" width="1211" height="806" alt="A male ostrich walking with its pink legs crossed"><span><b>masai ostrich</b><small>dsc_2964</small></span></button></li><li><button class="card" data-n="3123"><img loading="lazy" src="ph-3123.jpg" width="1211" height="806" alt="A zebra walking in front of another grazing zebra"><span><b>plains zebra</b><small>dsc_3123</small></span></button></li><li><button class="card" data-n="3062"><img loading="lazy" src="ph-3062.jpg" width="1211" height="806" alt="A baboon sitting in dry grass looking at the camera"><span><b>yellow baboon</b><small>dsc_3062</small></span></button></li></ol></section>
 
 <style>
 #sheet{background:#0b0b0a;color:var(--off);padding:clamp(56px,9vw,120px) 0 clamp(48px,7vw,96px);overflow:hidden}
@@ -316,6 +325,7 @@ function onScroll(){
   eh.style.transform=`translateY(${(1-clamp(0,1,(p-.72)/.14))*101}%)`;if(calm)eh.style.transform='none'
   if(!calm){const q=inview(sheet);rolls.forEach((r,i)=>{const t=+r.dataset.dir>0?q:1-q;r.firstElementChild.style.transform=`translateX(${-rfar[i]*clamp(0,1,(t-.15)/.7)}px)`})}}
 
+document.querySelectorAll('#stack li').forEach((li,k,all)=>{li.style.setProperty('--i',k);const c=document.createElement('i');c.className='count';c.textContent=`${k+1} / ${all.length}`;li.querySelector('.card').append(c)});
 /* ---------- field guide: spot all ten animals as you scroll ---------- */
 const SP=[['elephant','3049'],['zebra','3123'],['egret','2982'],['waterbuck','2989'],['baboon','3062'],['starling','3099'],['eagle','3010'],['buffalo','3140'],['ostrich','2964'],['bustard','2916']];
 const WHO={3049:'elephant',3002:'elephant',3045:'elephant',3028:'elephant',3030:'elephant',3183:'elephant',3185:'elephant',3196:'elephant',2983:'elephant egret',2982:'elephant egret',3123:'zebra',2989:'waterbuck',3062:'baboon',3099:'starling',3010:'eagle',2954:'buffalo',3140:'buffalo',2964:'ostrich',3118:'ostrich',2916:'bustard'};
