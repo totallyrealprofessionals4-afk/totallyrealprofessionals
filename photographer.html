@@ -79,7 +79,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #track::before{content:"";position:absolute;left:0;right:0;top:60%;height:2px;background:var(--lime)}
 #track .pic{flex:none;align-self:flex-start;height:calc(var(--k)*56svh);width:calc(var(--k)*84svh);top:calc(60% - var(--h)*var(--k)*56svh)}
 #track img{height:100%}
-@media(max-width:700px){#track .pic{height:calc(var(--k)*44svh);width:calc(var(--k)*66svh);top:calc(60% - var(--h)*var(--k)*44svh)}#track{padding-left:12vw}}
+@media(max-width:700px){
+#line{padding:56px 16px 48px}
+#line .stage{position:static;height:auto;overflow:visible}
+#line h2{position:static;margin-bottom:24px}
+#track{position:static;display:grid;gap:22px;padding:0;transform:none!important}
+#track::before{display:none}
+#track .pic{position:relative;top:auto;width:100%;height:auto}
+#track img{height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+#track .pic span{position:static;display:block;margin-top:8px}
+#line .stage>p{position:static;margin-top:28px;max-width:none}}
 </style>
 <section id="line"><div class="stage"><h2>five photos,<br>one horizon.</h2>
 <div id="track">
@@ -309,16 +318,16 @@ addEventListener('scroll',()=>lp.style.opacity=0,{passive:true});
 
 /* ---------- scroll: horizon track, dust fade, eye zoom ---------- */
 const line=$('line'),track=$('track'),eye=$('eye'),zoom=$('zoom'),hi=zoom.querySelector('.hi'),eh=eye.querySelector('h2');
-let far=0,rfar=[],ZW,ZH,Z1;
+let far=0,rfar=[],ZW,ZH,Z1;const narrow=matchMedia('(max-width:700px)');
 function size(){
   far=Math.max(0,track.scrollWidth-innerWidth);
-  if(calm){line.style.height='';line.querySelector('.stage').style.overflowX='auto'}else line.style.height=far+innerHeight+'px';
+  if(narrow.matches){line.style.height='';track.style.transform=''}else if(calm){line.style.height='';line.querySelector('.stage').style.overflowX='auto'}else line.style.height=far+innerHeight+'px';
   const vw=eye.clientWidth,vh=eye.firstElementChild.clientHeight,s=Math.max(vw/1211,vh/806);ZW=1211*s;ZH=806*s;Z1=Math.max(vw/(ZW*.232),vh/(ZH*.262))
   rfar=rolls.map(r=>Math.max(0,r.firstElementChild.scrollWidth-innerWidth))}
 const prog=el=>{const r=el.getBoundingClientRect();return clamp(0,1,-r.top/(r.height-innerHeight||1))};
 function onScroll(){
   const a=prog(hero);cv.style.opacity=clamp(0,1,1.15-a*1.5);spotB.classList.toggle('on',a>.55||hero.classList.contains('gone'));if(hero.classList.contains('gone'))mark('3049');cv.style.pointerEvents=a>.7?'none':'';if(a>.02&&!hero.classList.contains('gone'))lift(Math.min(1,Math.max(a*2,cleared/(W*H*.22))));
-  if(!calm)track.style.transform=`translateX(${-prog(line)*far}px)`;
+  if(!calm&&!narrow.matches)track.style.transform=`translateX(${-prog(line)*far}px)`;
   const p=calm?0:prog(eye),q=clamp(0,1,(p-.08)/.72),e=q*q*(3-2*q),z=Math.pow(Z1,e),vw=eye.clientWidth,vh=eye.firstElementChild.clientHeight;
   const cx=.44,cy=.425,x=clamp(vw-ZW*z,0,vw/2-cx*ZW*z),y=clamp(vh-ZH*z,0,vh/2-cy*ZH*z);
   zoom.style.cssText=`width:${ZW*z}px;height:${ZH*z}px;transform:translate(${x}px,${y}px)`;hi.style.opacity=clamp(0,1,(z-1.5)/1);
